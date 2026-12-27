@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Stock</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Gestor de Stock</h1>
+    <p>Control de inventario con alertas de vencimiento y stock bajo</p>
+  </header>
+
+  <main>
+    <section class="cards" id="summary">
+      <button class="card" data-filter="">Total <strong id="c-total">0</strong></button>
+      <button class="card danger" data-filter="vencido">Vencidos <strong id="c-vencido">0</strong></button>
+      <button class="card warn" data-filter="por_vencer">Por vencer <strong id="c-por_vencer">0</strong></button>
+      <button class="card info" data-filter="stock_bajo">Stock bajo <strong id="c-stock_bajo">0</strong></button>
+    </section>
+
+    <section class="panel">
+      <h2 id="form-title">Agregar producto</h2>
+      <form id="product-form">
+        <input type="hidden" id="product-id">
+        <label>Nombre <input id="name" required></label>
+        <label>Categoría <input id="category" placeholder="General"></label>
+        <label>Cantidad <input id="quantity" type="number" min="0" required></label>
+        <label>Stock mínimo <input id="min_stock" type="number" min="0" value="5"></label>
+        <label>Vencimiento <input id="expiry_date" type="date"></label>
+        <div class="actions">
+          <button type="submit" id="submit-btn">Guardar</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancelar</button>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Productos</h2>
+        <input id="search" type="search" placeholder="Buscar por nombre o categoría…">
+      </div>
+      <table>
+        <thead>
+          <tr><th>Producto</th><th>Categoría</th><th>Cantidad</th><th>Vence</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody id="product-list"></tbody>
+      </table>
+      <p id="empty" hidden>No hay productos para mostrar.</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
